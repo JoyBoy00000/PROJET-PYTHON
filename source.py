@@ -1,162 +1,142 @@
-# ===============================
-# FONCTIONS DE VERIFICATION
-# ===============================
+# -----------------------------
+# Fonctions de vérification
+# -----------------------------
 
-# 1) Vérifier Nom / Prénom
+# 1) Vérifier nom / prénom
 def check_nom_prenom(nom, prenom):
     if nom == prenom:
         return False
-
     i = 0
     while i < len(nom):
-        c = nom[i]
-        if not (c.isalpha() or c == '-'):
+        if not (nom[i].isalpha() or nom[i] == '-'):
             return False
         i += 1
-
     i = 0
     while i < len(prenom):
-        c = prenom[i]
-        if not (c.isalpha() or c == '-'):
+        if not (prenom[i].isalpha() or prenom[i] == '-'):
             return False
         i += 1
-
     return True
 
-
-# 2) Vérifier Code Postal togolais (5 chiffres)
+# 2) Vérifier code postal togolais
 def check_cp(cp):
     if len(cp) != 5:
         return False
-
     i = 0
     while i < 5:
         if not cp[i].isdigit():
             return False
         i += 1
-
     return True
 
-
-# 3) Vérifier email xxxx@xxxx.xxx
+# 3) Vérifier email
 def check_email(email):
-    if email.count('@') != 1 or email.count('.') != 1:
+    if email.count('@') != 1:
         return False
-
-    pos_at = email.find('@')
-    pos_dot = email.find('.')
-
-    if pos_at < 1 or pos_dot < pos_at + 2:
+    partie_avant, reste = email.split('@')
+    if len(partie_avant) < 1:
         return False
-
+    if reste.count('.') != 1:
+        return False
+    domaine, extension = reste.split('.')
+    if len(domaine) < 1 or len(extension) < 1:
+        return False
     return True
 
-
-# 4) Vérifier login (minuscules uniquement, sans caractères spéciaux)
+# 4) Vérifier login (minuscules uniquement)
 def check_login(login):
     i = 0
     while i < len(login):
-        c = login[i]
-        if not (c.islower() or c.isdigit()):
+        if not login[i].islower():
             return False
         i += 1
     return True
-
 
 # 5) Vérifier mot de passe sécurisé
 def check_password(pwd):
     if len(pwd) < 10:
         return False
-
-    has_upper = False
-    has_lower = False
-    has_digit = False
-    has_special = False
-
+    maj = False
+    minusc = False
+    chiffre = False
+    special = False
     i = 0
     while i < len(pwd):
         c = pwd[i]
         if c.isupper():
-            has_upper = True
+            maj = True
         elif c.islower():
-            has_lower = True
+            minusc = True
         elif c.isdigit():
-            has_digit = True
+            chiffre = True
         else:
-            has_special = True
+            special = True
         i += 1
+    return maj and minusc and chiffre and special
 
-    return has_upper and has_lower and has_digit and has_special
-
-
-# ===============================
-# ENCODAGE UTILISATEUR
-# ===============================
+# Fonction pour encoder un utilisateur
 
 def encoder_utilisateur(numero):
-    print("\n--- Encodage utilisateur", numero, "---")
+    print(f"\n--- Encodage utilisateur {numero} ---")
 
+    # Nom / Prénom
     nom = input("Nom : ")
     prenom = input("Prénom : ")
-
     while not check_nom_prenom(nom, prenom):
-        print("❌ Nom/Prénom invalide")
+        print("Nom/Prénom invalide. Ils ne doivent pas être identiques et doivent contenir uniquement lettres et tirets.")
         nom = input("Nom : ")
         prenom = input("Prénom : ")
 
-    cp = int(input("Code postal : "))
+    # Code postal
+    cp = input("Code postal : ")
     while not check_cp(cp):
-        print("❌ Code postal invalide")
-        cp = int(input("Code postal : "))
+        print("Code postal invalide. 5 chiffres sont requis.")
+        cp = input("Code postal : ")
 
+    # Email
     email = input("Email : ")
     while not check_email(email):
-        print("❌ Email invalide")
+        print("Email invalide. Format attendu : xxxx@xxxx.xxx")
         email = input("Email : ")
 
+    # Login
     login = input("Login : ")
     while not check_login(login):
-        print("❌ Login invalide")
+        print("Login invalide. Seules les lettres minuscules sont autorisées.")
         login = input("Login : ")
 
+    # Mot de passe
     pwd = input("Mot de passe : ")
     while not check_password(pwd):
-        print("❌ Mot de passe non sécurisé")
+        print("Mot de passe non sécurisé. Au moins 10 caractères avec majuscule, minuscule, chiffre et caractère spécial.")
         pwd = input("Mot de passe : ")
 
-    return nom, prenom, cp, email, login, pwd
+    # Affichage immédiat
+    print(f"\nUtilisateur {numero} enregistré :")
+    print("Nom :", nom)
+    print("Prénom :", prenom)
+    print("Code postal :", cp)
+    print("Email :", email)
+    print("Login :", login)
+    print("Mot de passe :", "*" * len(pwd))
 
+# -----------------------------
+# Programme principal
+# -----------------------------
+def demarrer_encodage():
+    print("Bienvenue dans le système d'encodage des utilisateurs.")
+    numero = 1
+    while True:
+        encoder_utilisateur(numero)
+        numero += 1
 
-# ===============================
-# PROGRAMME PRINCIPAL
-# ===============================
+        # Repeat until
+        reponse = input("\nVoulez-vous ajouter un autre utilisateur ? (O/N) : ").upper()
+        while reponse not in ("O", "N"):
+            reponse = input("Répondez par O ou N : ").upper()
+        if reponse == "N":
+            print("\nFin de l'encodage.")
+            break
 
-u1 = encoder_utilisateur(1)
-u2 = encoder_utilisateur(2)
-
-# Vérification redondance login
-while u1[4] == u2[4]:
-    print("❌ Login déjà utilisé, veuillez corriger le 2e utilisateur")
-    u2 = encoder_utilisateur(2)
-
-# ===============================
-# AFFICHAGE FINAL
-# ===============================
-
-print("\n===== UTILISATEURS ENREGISTRÉS =====")
-
-print("\nUtilisateur 1")
-print("Nom :", u1[0])
-print("Prénom :", u1[1])
-print("Code postal :", u1[2])
-print("Email :", u1[3])
-print("Login :", u1[4])
-print("Mot de passe :", "*" * len(u1[5]))
-
-print("\nUtilisateur 2")
-print("Nom :", u2[0])
-print("Prénom :", u2[1])
-print("Code postal :", u2[2])
-print("Email :", u2[3])
-print("Login :", u2[4])
-print("Mot de passe :", "*" * len(u2[5]))
+# Lancer le programme
+demarrer_encodage()
