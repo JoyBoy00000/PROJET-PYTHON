@@ -1,11 +1,20 @@
-# -----------------------------
-# Fonctions de vérification
-# -----------------------------
 
-# 1) Vérifier nom / prénom
+
+# Fonctions requises pour les besoins 
+
+
+# 1)Fonction pour vérifier  Nom / Prénom
+
 def check_nom_prenom(nom, prenom):
+
+ 	# Vérifier que nom et prénom ne sont pas identiques
+
     if nom == prenom:
         return False
+
+	# Vérifier que nom et prénom contiennent uniquement des lettres et des tirets
+    # Ce sont des boucles  pour parcourir chaque caractère du nom et du prénom 
+
     i = 0
     while i < len(nom):
         if not (nom[i].isalpha() or nom[i] == '-'):
@@ -18,10 +27,17 @@ def check_nom_prenom(nom, prenom):
         i += 1
     return True
 
-# 2) Vérifier code postal togolais
+# 2)Fonction pour vérifier que le Code Postal togolais contienne 5 chiffres comme cela est le cas au Togo
+
 def check_cp(cp):
+
+ # Donc ici si la longueur du code postal n'est pas égale à 5 ça retourne false
+
     if len(cp) != 5:
         return False
+
+# Ensuite ça vérifie que chaque caractère est un chiffre
+
     i = 0
     while i < 5:
         if not cp[i].isdigit():
@@ -29,7 +45,8 @@ def check_cp(cp):
         i += 1
     return True
 
-# 3) Vérifier email
+# 3) S'assurer que le format de l'email soit sous la forme xxxx@xxxx.xxx
+
 def check_email(email):
     if email.count('@') != 1:
         return False
@@ -43,7 +60,8 @@ def check_email(email):
         return False
     return True
 
-# 4) Vérifier login (minuscules uniquement)
+# 4) Vérifier login (minuscules uniquement, sans caractères spéciaux)
+
 def check_login(login):
     i = 0
     while i < len(login):
@@ -53,6 +71,7 @@ def check_login(login):
     return True
 
 # 5) Vérifier mot de passe sécurisé
+
 def check_password(pwd):
     if len(pwd) < 10:
         return False
@@ -88,30 +107,35 @@ def encoder_utilisateur(numero):
         prenom = input("Prénom : ")
 
     # Code postal
+
     cp = input("Code postal : ")
     while not check_cp(cp):
         print("Code postal invalide. 5 chiffres sont requis.")
         cp = input("Code postal : ")
 
     # Email
+
     email = input("Email : ")
     while not check_email(email):
         print("Email invalide. Format attendu : xxxx@xxxx.xxx")
         email = input("Email : ")
 
     # Login
+
     login = input("Login : ")
     while not check_login(login):
         print("Login invalide. Seules les lettres minuscules sont autorisées.")
         login = input("Login : ")
 
     # Mot de passe
+
     pwd = input("Mot de passe : ")
     while not check_password(pwd):
         print("Mot de passe non sécurisé. Au moins 10 caractères avec majuscule, minuscule, chiffre et caractère spécial.")
         pwd = input("Mot de passe : ")
 
     # Affichage immédiat
+
     print(f"\nUtilisateur {numero} enregistré :")
     print("Nom :", nom)
     print("Prénom :", prenom)
@@ -120,9 +144,9 @@ def encoder_utilisateur(numero):
     print("Login :", login)
     print("Mot de passe :", "*" * len(pwd))
 
-# -----------------------------
+
 # Programme principal
-# -----------------------------
+
 def demarrer_encodage():
     print("Bienvenue dans le système d'encodage des utilisateurs.")
     numero = 1
@@ -131,6 +155,7 @@ def demarrer_encodage():
         numero += 1
 
         # Repeat until
+
         reponse = input("\nVoulez-vous ajouter un autre utilisateur ? (O/N) : ").upper()
         while reponse not in ("O", "N"):
             reponse = input("Répondez par O ou N : ").upper()
@@ -139,4 +164,5 @@ def demarrer_encodage():
             break
 
 # Lancer le programme
+
 demarrer_encodage()
