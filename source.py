@@ -29,7 +29,7 @@ def check_nom_prenom(nom, prenom):
 
 # 2)Fonction pour vérifier que le Code Postal togolais contienne 6 caracteres comme cela est le cas au Togo
 
-def check_cp(cp: str) -> bool:
+def check_cp(cp: str):
     """
     Vérifie si cp est au format : deux chiffres, BP , puis deux chiffres (ex: 12BP34).
     """
