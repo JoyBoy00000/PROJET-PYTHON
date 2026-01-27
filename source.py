@@ -27,23 +27,29 @@ def check_nom_prenom(nom, prenom):
         i += 1
     return True
 
-# 2)Fonction pour vérifier que le Code Postal togolais contienne 5 chiffres comme cela est le cas au Togo
+# 2)Fonction pour vérifier que le Code Postal togolais contienne 6 caracteres comme cela est le cas au Togo
 
-def check_cp(cp):
-
- # Donc ici si la longueur du code postal n'est pas égale à 5 ça retourne false
-
-    if len(cp) != 5:
+def check_cp(cp: str):
+    """
+    Vérifie si cp est au format : deux chiffres, BP , puis deux chiffres (ex: 12BP34).
+    """
+    if len(cp) != 6:
         return False
 
-# Ensuite ça vérifie que chaque caractère est un chiffre
+    # 2 chiffres
+    if not (cp[0].isdigit() and cp[1].isdigit()):
+        return False
 
-    i = 0
-    while i < 5:
-        if not cp[i].isdigit():
-            return False
-        i += 1
+    # 2 lettres (BP)
+    if not (cp[2] == 'B' and cp[3] == 'P'):
+        return False
+
+    # 2 chiffres
+    if not (cp[4].isdigit() and cp[5].isdigit()):
+        return False
+
     return True
+
 
 # 3) S'assurer que le format de l'email soit sous la forme xxxx@xxxx.xxx
 
@@ -110,7 +116,7 @@ def encoder_utilisateur(numero):
 
     cp = input("Code postal : ")
     while not check_cp(cp):
-        print("Code postal invalide. 5 chiffres sont requis.")
+        print("Code postal invalide. 6 caractères sont requis dont le format : 2 chiffres, BP , 2 chiffres.")
         cp = input("Code postal : ")
 
     # Email
