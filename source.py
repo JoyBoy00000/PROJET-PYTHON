@@ -150,6 +150,42 @@ def encoder_utilisateur(numero):
     print("Login :", login)
     print("Mot de passe :", "*" * len(pwd))
 
+    utilisateurs[numero] = {
+        "login": login,
+        "password": pwd
+    }
+
+#Fonction de Connexion 
+def connexion_utilisateur():
+    print("\n--- Connexion utilisateur ---")
+
+    numero = int(input("Quel utilisateur veut se connecter (numéro) ? : "))
+
+    if numero not in utilisateurs:
+        print("Utilisateur inexistant.")
+        return
+
+    if blacklist.get(numero, False):
+        print("Utilisateur blacklisté. Connexion refusée.")
+        return
+
+    tentatives = 0
+
+    while tentatives < 3:
+        login = input("Login : ")
+        pwd = input("Mot de passe : ")
+
+        if (login == utilisateurs[numero]["login"] and
+            pwd == utilisateurs[numero]["password"]):
+            print("Connexion réussie ")
+            return
+        else:
+            tentatives += 1
+            print("Identifiants incorrects ")
+
+    blacklist[numero] = True
+    print("Trop de tentatives. Utilisateur blacklisté ")
+
 
 # Programme principal
 
@@ -167,7 +203,21 @@ def demarrer_encodage():
             reponse = input("Répondez par O ou N : ").upper()
         if reponse == "N":
             print("\nFin de l'encodage.")
-            break
+
+            while True:
+                choix = input("Souhaitez-vous vous connecter ? (O/N) : ").upper()
+                while choix not in ("O", "N"):
+                    choix = input("Répondez par O ou N : ").upper()
+
+                if choix == "N":
+                    print("Programme terminé.")
+                    return
+                else:
+                    connexion_utilisateur()
+
+# Stockage des utilisateurs encodés
+utilisateurs = {}
+blacklist = {}
 
 # Lancer le programme
 
